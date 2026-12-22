@@ -11,14 +11,16 @@ Présentation web interactive réalisée pour un projet de français : **un seul
 
 | # | Diapositive | Thème |
 |---|-------------|-------|
-| 1 | Titre — Le mythe d'Œdipe | sombre |
-| 2 | Sommaire animé | clair |
-| 3 | Partie 1 sur 5 — Introduction | sombre, image en relief 3D |
-| 4 | Partie 2 sur 5 — La prophétie | clair |
-| 5 | Partie 3 sur 5 — Fuir son destin | sombre |
-| 6 | Partie 4 sur 5 — Le Sphinx de Thèbes (énigme en 4 étapes) | clair |
-| 7 | Partie 5 sur 5 — La vérité éclate | sombre |
-| 8 | Merci pour votre attention (rideau qui se ferme lentement) | sombre |
+| 1 | Titre — Le mythe d'Œdipe (amphore en relief 3D) | sombre |
+| 2 | Sommaire animé (amphore en relief 3D) | clair |
+| 3 | Partie 1 sur 5 — Introduction (masque en relief 3D) | sombre |
+| 4 | Partie 2 sur 5 — La prophétie (Delphes en relief 3D) | clair |
+| 5 | Partie 3 sur 5 — Fuir son destin (cratère en relief 3D) | sombre |
+| 6 | Partie 4 sur 5 — Le Sphinx de Thèbes (énigme en 4 étapes, Sphinx en relief 3D) | clair |
+| 7 | Partie 5 sur 5 — La vérité éclate (Œdipe et Antigone en relief 3D) | sombre |
+| 8 | Merci pour votre attention (rideau qui se ferme lentement en 8 s) | sombre |
+
+Sur chaque diapositive, l'image et son cadre doré forment un tableau en **relief 3D** qui s'incline et flotte automatiquement (sans la souris).
 
 ## Commandes
 
@@ -30,7 +32,9 @@ Présentation web interactive réalisée pour un projet de français : **un seul
 | Mode édition (modifier les textes, puis télécharger le fichier) | `E` |
 | Aide | `H` |
 
-La scène est fixe en 1920 × 1080 et s'adapte à la taille de l'écran. Le compteur en bas à droite indique la diapositive courante (`n / 8`). Les animations respectent le réglage système « réduire les animations ».
+La scène est fixe en 1920 × 1080 et s'adapte à la taille de l'écran. Le compteur en bas à droite indique la diapositive courante (`n / 8`). Les animations (relief 3D des images, sommaire animé, fermeture du rideau en 8 secondes) fonctionnent toujours, même si les animations Windows sont désactivées.
+
+Pour ouvrir directement une diapositive, ajouter son numéro après `#` dans l'adresse : `#1` titre, `#2` sommaire, `#3` introduction, `#4` la prophétie, `#5` fuir son destin, `#6.1` à `#6.4` le Sphinx, `#7` la vérité éclate, `#8` merci.
 
 ## Structure du projet
 
