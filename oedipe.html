@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Le mythe d’Œdipe — présentation interactive en huit diapositives.">
+<meta name="description" content="Le mythe d’Œdipe — présentation interactive en neuf diapositives.">
 <title>Le mythe d’Œdipe — Présentation interactive</title>
 
 <!-- Polices Google Fonts : Cinzel (titres), Cormorant Garamond (citations), Lato (texte) -->
@@ -1116,6 +1116,112 @@ body {
 }
 
 /* ============================================================
+   7 sexies. DIAPOSITIVE 8 — CONCLUSION + SILHOUETTE QUI MARCHE
+   Un homme grec en silhouette (bâton de voyage, tunique, manteau)
+   traverse la diapositive en boucle derrière le texte, avec un vrai
+   cycle de marche : jambes, bras, manteau et rebond du corps.
+   ============================================================ */
+.concl-slide .slide-content { z-index: 2; }
+.concl-slide .slide-foot { z-index: 3; }
+.concl-body {
+  align-items: center;
+  justify-content: center;
+  padding-top: 0;
+}
+.concl-para {
+  max-width: 1540px;
+  font-size: 34px;
+  line-height: 1.56;
+}
+
+/* Calque de la silhouette, derrière le texte */
+.walk-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: #7a3d1f;            /* terre cuite sombre, façon figures noires */
+}
+/* La traversée se fait sur un conteneur HTML, en animant « left » (et non
+   un transform composité) : avec un transform, Chrome n'affiche pas la
+   silhouette SVG. L'intérieur du SVG garde ses animations de marche. */
+.walker-run {
+  position: absolute;
+  left: -480px;
+  bottom: 8px;
+  height: 600px;
+  animation: walk-across 12s linear infinite;
+  animation-play-state: paused;
+}
+.slide.active .walker-run { animation-play-state: running; }
+.walker {
+  display: block;
+  height: 100%;
+  width: auto;
+  opacity: 0.25;
+}
+
+/* Cycle de marche : 1,3 s par double pas */
+.walk-leg {
+  transform-origin: 140px 205px;
+  animation: walk-step-a 1.3s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.walk-leg--b { animation-name: walk-step-b; }
+.walk-bob {
+  animation: walk-bob 1.3s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.walk-cloak {
+  transform-origin: 134px 92px;
+  animation: walk-cloak 1.3s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.walk-arm {
+  animation: walk-arm-swing 1.3s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.walk-arm--back { transform-origin: 132px 102px; }
+.walk-arm--front {
+  transform-origin: 154px 100px;
+  animation-name: walk-arm-staff;
+}
+.slide.active .walk-leg,
+.slide.active .walk-bob,
+.slide.active .walk-cloak,
+.slide.active .walk-arm { animation-play-state: running; }
+
+@keyframes walk-across {
+  from { left: -480px; }
+  to   { left: 1940px; }
+}
+@keyframes walk-step-a {
+  0%, 100% { transform: rotate(22deg); }
+  50%      { transform: rotate(-22deg); }
+}
+@keyframes walk-step-b {
+  0%, 100% { transform: rotate(-22deg); }
+  50%      { transform: rotate(22deg); }
+}
+@keyframes walk-bob {
+  0%, 50%, 100% { transform: translateY(4px); }
+  25%, 75%      { transform: translateY(-4px); }
+}
+@keyframes walk-cloak {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(2.5deg); }
+}
+@keyframes walk-arm-swing {
+  0%, 100% { transform: rotate(20deg); }
+  50%      { transform: rotate(-22deg); }
+}
+@keyframes walk-arm-staff {
+  0%, 100% { transform: rotate(5deg); }
+  50%      { transform: rotate(-6deg); }
+}
+
+/* ============================================================
    8. ANIMATIONS : apparitions, points progressifs
    ============================================================ */
 /* Entrée des éléments « reveal » (titres, images, en-têtes) */
@@ -1581,10 +1687,12 @@ body.editing .deck-viewport { cursor: text; }
   .reveal, [data-step] { opacity: 1 !important; transform: none !important; }
   /* Diapo de fin : le rideau est déjà fermé sur la version imprimée */
   .curtain--l, .curtain--r { transform: none !important; }
-  /* Diapo 3 : tableau 3D figé, bien droit */
+  /* Images : tableau 3D figé, bien droit */
   .fx3d .frame-3d, .fx3d .pic img { animation: none !important; }
   .fx3d .frame-3d { transform: none !important; }
   .fx3d .pic img { transform: scale(1.06) !important; }
+  /* Conclusion : pas de silhouette qui marche sur la version imprimée */
+  .walk-layer { display: none !important; }
 }
 </style>
 </head>
@@ -1633,7 +1741,7 @@ body.editing .deck-viewport { cursor: text; }
 <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
 
 <!-- ============================================================
-     SCÈNE FIXE 16:9 — 8 DIAPOSITIVES (1920 × 1080)
+     SCÈNE FIXE 16:9 — 9 DIAPOSITIVES (1920 × 1080)
      1. Titre · 2. Sommaire · 3–7. Les cinq parties · 8. Merci
      ============================================================ -->
 <div class="deck-viewport" id="deckViewport">
@@ -1668,7 +1776,7 @@ body.editing .deck-viewport { cursor: text; }
 
     <div class="notes-source" data-edit hidden>
       <p><strong>Le mythe d’Œdipe</strong> — Un homme qui fuit son destin et l’accomplit.</p>
-      <p>Présentation en huit diapositives : page de titre, sommaire animé, introduction, la prophétie, fuir son destin, le Sphinx de Thèbes, la vérité éclate, puis une diapositive de fin avec le rideau qui se referme.</p>
+      <p>Présentation en neuf diapositives : page de titre, sommaire animé, introduction, la prophétie, fuir son destin, le Sphinx de Thèbes, la vérité éclate, une conclusion avec la silhouette d’un homme grec qui marche en arrière-plan, puis une diapositive de fin avec le rideau qui se referme.</p>
     </div>
   </section>
 
@@ -1736,7 +1844,7 @@ body.editing .deck-viewport { cursor: text; }
       </div>
     </div>
 
-    <footer class="slide-foot" aria-hidden="true"><span>Le mythe d’Œdipe</span><span>02 / 08</span></footer>
+    <footer class="slide-foot" aria-hidden="true"><span>Le mythe d’Œdipe</span><span>02 / 09</span></footer>
 
     <div class="notes-source" data-edit hidden>
       <p><strong>Sommaire</strong> — Le mythe d’Œdipe en cinq parties :</p>
@@ -1774,7 +1882,7 @@ body.editing .deck-viewport { cursor: text; }
       </div>
     </div>
 
-    <footer class="slide-foot" aria-hidden="true"><span>Le mythe d’Œdipe</span><span>03 / 08</span></footer>
+    <footer class="slide-foot" aria-hidden="true"><span>Le mythe d’Œdipe</span><span>03 / 09</span></footer>
 
     <div class="notes-source" data-edit hidden>
       <p>Le mythe d’Œdipe est l’une des plus célèbres histoires de la mythologie grecque. Il raconte le destin d’un homme qui, en essayant d’échapper à une terrible prophétie, finit par la réaliser sans le savoir.</p>
@@ -1811,7 +1919,7 @@ body.editing .deck-viewport { cursor: text; }
       </div>
     </div>
 
-    <footer class="slide-foot" aria-hidden="true"><span>Le mythe d’Œdipe</span><span>04 / 08</span></footer>
+    <footer class="slide-foot" aria-hidden="true"><span>Le mythe d’Œdipe</span><span>04 / 09</span></footer>
 
     <div class="notes-source" data-edit hidden>
       <p>Tout commence à Thèbes, une grande cité de Grèce. Le roi Laïos et la reine Jocaste attendent un enfant. Avant sa naissance, Laïos consulte l’oracle de Delphes, qui lui annonce que son fils tuera son père et épousera sa propre mère.</p>
@@ -1849,7 +1957,7 @@ body.editing .deck-viewport { cursor: text; }
       </div>
     </div>
 
-    <footer class="slide-foot" aria-hidden="true"><span>Le mythe d’Œdipe</span><span>05 / 08</span></footer>
+    <footer class="slide-foot" aria-hidden="true"><span>Le mythe d’Œdipe</span><span>05 / 09</span></footer>
 
     <div class="notes-source" data-edit hidden>
       <p>Un berger recueille le bébé et le confie au roi Polybe et à la reine Mérope de Corinthe, qui n’ont pas d’enfant. Œdipe grandit donc auprès d’eux, persuadé d’être leur fils.</p>
@@ -2006,7 +2114,7 @@ body.editing .deck-viewport { cursor: text; }
       </div>
     </div>
 
-    <footer class="slide-foot" aria-hidden="true"><span>Le mythe d’Œdipe</span><span>06 / 08</span></footer>
+    <footer class="slide-foot" aria-hidden="true"><span>Le mythe d’Œdipe</span><span>06 / 09</span></footer>
 
     <div class="notes-source" data-edit hidden>
       <p>Œdipe arrive alors à Thèbes, où un monstre, le Sphinx, terrorise la population. Il pose une énigme aux voyageurs et dévore ceux qui se trompent : « Quel être marche à quatre pattes le matin, à deux pattes le midi et à trois pattes le soir ? »</p>
@@ -2044,7 +2152,7 @@ body.editing .deck-viewport { cursor: text; }
       </div>
     </div>
 
-    <footer class="slide-foot" aria-hidden="true"><span>Le mythe d’Œdipe</span><span>07 / 08</span></footer>
+    <footer class="slide-foot" aria-hidden="true"><span>Le mythe d’Œdipe</span><span>07 / 09</span></footer>
 
     <div class="notes-source" data-edit hidden>
       <p>Plusieurs années passent, et Œdipe règne avec Jocaste, dont il a des enfants. Puis une terrible peste s’abat sur Thèbes. L’oracle répond que le fléau cessera quand l’assassin de Laïos sera puni.</p>
@@ -2054,11 +2162,83 @@ body.editing .deck-viewport { cursor: text; }
   </section>
 
   <!-- ========================================================
-       DIAPO 8 — MERCI POUR VOTRE ATTENTION (rideau qui se ferme)
-       Les deux pans de velours glissent lentement l'un vers l'autre
-       (3,8 s) pendant que le message apparaît par-dessus.
+       DIAPO 8 — CONCLUSION (thème clair)
+       En arrière-plan, la silhouette d'un homme grec (bâton de
+       voyage, tunique, manteau) traverse la diapositive en boucle
+       derrière le texte, avec un vrai cycle de marche.
        ======================================================== -->
-  <section class="slide theme-dark finale" id="slide-8" data-title="Merci pour votre attention" role="group" aria-roledescription="diapositive" aria-label="Diapositive 8 : Merci pour votre attention">
+  <section class="slide theme-light concl-slide" id="slide-8" data-title="Conclusion" role="group" aria-roledescription="diapositive" aria-label="Diapositive 8 : Conclusion">
+
+    <!-- Silhouette d'un homme grec qui marche en boucle, en arrière-plan -->
+    <div class="walk-layer" aria-hidden="true">
+      <div class="walker-run">
+      <svg class="walker" viewBox="0 0 300 400" focusable="false" aria-hidden="true">
+        <!-- Jambes : elles pivotent autour de la hanche (140, 205) -->
+        <g class="walk-leg walk-leg--a">
+          <path d="M 124 200 C 118 232 122 264 126 292 C 122 318 122 342 126 364 L 128 374 C 121 378 119 387 126 391 L 152 391 L 172 391 C 182 391 182 380 172 377 L 148 372 L 146 362 C 151 332 157 310 154 292 C 159 262 165 232 158 200 Z"/>
+        </g>
+        <g class="walk-leg walk-leg--b">
+          <path d="M 124 200 C 118 232 122 264 126 292 C 122 318 122 342 126 364 L 128 374 C 121 378 119 387 126 391 L 152 391 L 172 391 C 182 391 182 380 172 377 L 148 372 L 146 362 C 151 332 157 310 154 292 C 159 262 165 232 158 200 Z"/>
+        </g>
+        <!-- Haut du corps : rebondit doucement à chaque pas -->
+        <g class="walk-bob">
+          <!-- Manteau (himation) qui flotte derrière le dos -->
+          <g class="walk-cloak">
+            <path d="M 132 84 C 108 100 90 138 84 186 C 80 220 76 250 82 278 C 90 286 102 286 110 276 C 112 250 116 224 122 200 C 126 164 132 128 144 96 Z"/>
+          </g>
+          <!-- Bras arrière, qui balance -->
+          <g class="walk-arm walk-arm--back">
+            <path d="M 132 104 L 118 138 L 114 160" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="113" cy="165" r="9"/>
+          </g>
+          <!-- Tunique, cou, tête de profil avec barbe et chignon -->
+          <g class="walk-torso">
+            <path d="M 124 86 C 116 112 114 150 120 186 C 116 212 110 232 106 252 C 122 263 150 267 176 257 C 172 236 168 218 166 200 C 170 164 170 124 160 92 C 152 80 134 78 124 86 Z"/>
+            <path d="M 149 72 L 151 98 L 170 96 L 166 70 Z"/>
+            <path d="M 142 30 C 150 16 172 14 183 28 C 187 34 187 42 184 48 L 192 58 C 195 62 192 65 187 65 L 184 67 C 187 73 185 79 180 83 C 178 89 170 94 160 94 C 148 94 137 86 134 72 C 127 60 130 42 142 30 Z"/>
+            <circle cx="136" cy="44" r="12"/>
+          </g>
+          <!-- Bras avant avec le bâton de voyage -->
+          <g class="walk-arm walk-arm--front">
+            <path d="M 183 62 L 201 392" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="183" cy="63" r="8"/>
+            <path d="M 154 102 L 174 136 L 188 156" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="189" cy="158" r="9.5"/>
+          </g>
+        </g>
+      </svg>
+      </div>
+    </div>
+
+    <div class="slide-content">
+      <header class="slide-head">
+        <div class="head-text">
+          <p class="eyebrow reveal" style="--d:.05s">Le mythe d’Œdipe</p>
+          <h2 class="slide-title reveal" style="--d:.12s" data-edit>Conclusion</h2>
+        </div>
+        <svg class="orn-divider head-orn reveal" style="--d:.2s" viewBox="0 0 460 28" aria-hidden="true"><use href="#orn-divider"/></svg>
+      </header>
+
+      <div class="slide-body concl-body">
+        <p class="para concl-para reveal" style="--d:.28s" data-edit>Œdipe veut fuir son destin, mais chacun de ses choix le rapproche de la prophétie. Il est intelligent : il résout l’énigme du Sphinx et sauve Thèbes. Pourtant, il ne voit pas la vérité sur lui-même, jusqu’au moment où il se crève les yeux. Son histoire nous fait réfléchir à la <strong>liberté</strong> et à la difficulté de <strong>se connaître soi-même</strong>. Ce mythe nous apprend que la <strong>vérité</strong> finit toujours par éclater, et que le <strong>vrai aveuglement</strong> est de <strong>refuser de voir</strong>.</p>
+      </div>
+    </div>
+
+    <footer class="slide-foot" aria-hidden="true"><span>Le mythe d’Œdipe</span><span>08 / 09</span></footer>
+
+    <div class="notes-source" data-edit hidden>
+      <p>Œdipe veut fuir son destin, mais chacun de ses choix le rapproche de la prophétie. Il est intelligent : il résout l’énigme du Sphinx et sauve Thèbes.</p>
+      <p>Pourtant, il ne voit pas la vérité sur lui-même, jusqu’au moment où il se crève les yeux. Son histoire nous fait réfléchir à la liberté et à la difficulté de se connaître soi-même.</p>
+      <p>Ce mythe nous apprend que la vérité finit toujours par éclater, et que le vrai aveuglement est de refuser de voir.</p>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       DIAPO 9 — MERCI POUR VOTRE ATTENTION (rideau qui se ferme)
+       Les deux pans de velours glissent lentement l'un vers l'autre
+       (8 s) pendant que le message apparaît par-dessus.
+       ======================================================== -->
+  <section class="slide theme-dark finale" id="slide-9" data-title="Merci pour votre attention" role="group" aria-roledescription="diapositive" aria-label="Diapositive 9 : Merci pour votre attention">
     <!-- Rideau de scène : pan gauche, pan droit, lambrequin -->
     <div class="curtain curtain--l" aria-hidden="true"></div>
     <div class="curtain curtain--r" aria-hidden="true"></div>
@@ -2070,7 +2250,7 @@ body.editing .deck-viewport { cursor: text; }
       <svg class="orn-divider finale-orn reveal" style="--d:1.3s" viewBox="0 0 460 28" aria-hidden="true"><use href="#orn-divider"/></svg>
     </div>
 
-    <footer class="slide-foot" aria-hidden="true"><span>Le mythe d’Œdipe</span><span>08 / 08</span></footer>
+    <footer class="slide-foot" aria-hidden="true"><span>Le mythe d’Œdipe</span><span>09 / 09</span></footer>
 
     <div class="notes-source" data-edit hidden>
       <p><strong>Merci pour votre attention.</strong></p>
@@ -2091,7 +2271,7 @@ body.editing .deck-viewport { cursor: text; }
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
     <span class="ctrl-label">Précédent</span>
   </button>
-  <div class="counter" id="counter" aria-label="Diapositive en cours sur 8">1 / 8</div>
+  <div class="counter" id="counter" aria-label="Diapositive en cours sur 9">1 / 9</div>
   <button class="ctrl-btn" id="btnNext" type="button" aria-label="Étape suivante" title="Suivant (→ ou Espace)">
     <span class="ctrl-label">Suivant</span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
@@ -2167,7 +2347,7 @@ body.editing .deck-viewport { cursor: text; }
   /* ============================================================
      1. RACCOURCIS ET RÉFÉRENCES
      ============================================================ */
-  var EDIT_KEY = 'oedipe-deck-edits-v2';   /* clé de sauvegarde locale des textes modifiés */
+  var EDIT_KEY = 'oedipe-deck-edits-v3';   /* clé de sauvegarde locale des textes modifiés */
   var HINT_KEY = 'oedipe-hint-seen';       /* mémorise l'aide affichée au premier lancement */
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
