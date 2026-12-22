@@ -4,8 +4,8 @@ Présentation web interactive réalisée pour un projet de français : **un seul
 
 ## Voir la présentation
 
-1. Télécharger [`oedipe.html`](oedipe.html).
-2. Double-cliquer dessus : elle s'ouvre en plein écran dans le navigateur.
+- **En ligne :** <https://yrhazri-alt.github.io/Mythe-d-OEdipe/>
+- **Hors ligne :** télécharger [`oedipe.html`](oedipe.html) puis double-cliquer dessus : elle s'ouvre directement dans le navigateur.
 
 ## Contenu (8 diapositives)
 
