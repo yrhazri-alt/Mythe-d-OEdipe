@@ -1141,14 +1141,14 @@ body {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  color: #7a3d1f;            /* terre cuite sombre, façon figures noires */
+  color: #2a1a10;            /* encre brune, comme la silhouette de référence */
 }
 /* La traversée se fait sur un conteneur HTML, en animant « left » (et non
    un transform composité) : avec un transform, Chrome n'affiche pas la
    silhouette SVG. L'intérieur du SVG garde ses animations de marche. */
 .walker-run {
   position: absolute;
-  left: -480px;
+  left: -460px;
   bottom: 8px;
   height: 600px;
   animation: walk-across 12s linear infinite;
@@ -1161,64 +1161,45 @@ body {
   width: auto;
   opacity: 0.25;
 }
+.walker path { fill: currentColor; }
 
-/* Cycle de marche : 1,3 s par double pas */
+/* Cycle de marche : 1,5 s par double pas (0,75 s par pas).
+   Les jambes pivotent autour des hanches (coordonnées du viewBox 1200×1800),
+   le haut du corps (casque, bouclier, lance) rebondit doucement. */
 .walk-leg {
-  transform-origin: 140px 205px;
-  animation: walk-step-a 1.3s ease-in-out infinite;
+  animation: walk-step-a 1.5s ease-in-out infinite;
   animation-play-state: paused;
 }
-.walk-leg--b { animation-name: walk-step-b; }
+.walk-leg--a {
+  transform-origin: 655px 1075px;
+  animation-name: walk-step-b;
+}
+.walk-leg--b {
+  transform-origin: 880px 1120px;
+  animation-name: walk-step-a;
+}
 .walk-bob {
-  animation: walk-bob 1.3s ease-in-out infinite;
+  animation: walk-bob 1.5s ease-in-out infinite;
   animation-play-state: paused;
-}
-.walk-cloak {
-  transform-origin: 134px 92px;
-  animation: walk-cloak 1.3s ease-in-out infinite;
-  animation-play-state: paused;
-}
-.walk-arm {
-  animation: walk-arm-swing 1.3s ease-in-out infinite;
-  animation-play-state: paused;
-}
-.walk-arm--back { transform-origin: 132px 102px; }
-.walk-arm--front {
-  transform-origin: 154px 100px;
-  animation-name: walk-arm-staff;
 }
 .slide.active .walk-leg,
-.slide.active .walk-bob,
-.slide.active .walk-cloak,
-.slide.active .walk-arm { animation-play-state: running; }
+.slide.active .walk-bob { animation-play-state: running; }
 
 @keyframes walk-across {
-  from { left: -480px; }
-  to   { left: 1940px; }
+  from { left: -460px; }
+  to   { left: 1960px; }
 }
 @keyframes walk-step-a {
-  0%, 100% { transform: rotate(22deg); }
-  50%      { transform: rotate(-22deg); }
+  0%, 100% { transform: rotate(7deg); }
+  50%      { transform: rotate(-7deg); }
 }
 @keyframes walk-step-b {
-  0%, 100% { transform: rotate(-22deg); }
-  50%      { transform: rotate(22deg); }
+  0%, 100% { transform: rotate(-7deg); }
+  50%      { transform: rotate(7deg); }
 }
 @keyframes walk-bob {
-  0%, 50%, 100% { transform: translateY(4px); }
-  25%, 75%      { transform: translateY(-4px); }
-}
-@keyframes walk-cloak {
-  0%, 100% { transform: rotate(-3deg); }
-  50%      { transform: rotate(2.5deg); }
-}
-@keyframes walk-arm-swing {
-  0%, 100% { transform: rotate(20deg); }
-  50%      { transform: rotate(-22deg); }
-}
-@keyframes walk-arm-staff {
-  0%, 100% { transform: rotate(5deg); }
-  50%      { transform: rotate(-6deg); }
+  0%, 50%, 100% { transform: translateY(10px); }
+  25%, 75%      { transform: translateY(-8px); }
 }
 
 /* ============================================================
@@ -2172,38 +2153,14 @@ body.editing .deck-viewport { cursor: text; }
     <!-- Silhouette d'un homme grec qui marche en boucle, en arrière-plan -->
     <div class="walk-layer" aria-hidden="true">
       <div class="walker-run">
-      <svg class="walker" viewBox="0 0 300 400" focusable="false" aria-hidden="true">
-        <!-- Jambes : elles pivotent autour de la hanche (140, 205) -->
-        <g class="walk-leg walk-leg--a">
-          <path d="M 124 200 C 118 232 122 264 126 292 C 122 318 122 342 126 364 L 128 374 C 121 378 119 387 126 391 L 152 391 L 172 391 C 182 391 182 380 172 377 L 148 372 L 146 362 C 151 332 157 310 154 292 C 159 262 165 232 158 200 Z"/>
-        </g>
-        <g class="walk-leg walk-leg--b">
-          <path d="M 124 200 C 118 232 122 264 126 292 C 122 318 122 342 126 364 L 128 374 C 121 378 119 387 126 391 L 152 391 L 172 391 C 182 391 182 380 172 377 L 148 372 L 146 362 C 151 332 157 310 154 292 C 159 262 165 232 158 200 Z"/>
-        </g>
-        <!-- Haut du corps : rebondit doucement à chaque pas -->
+      <svg class="walker" viewBox="0 0 1200 1800" focusable="false" aria-hidden="true">
         <g class="walk-bob">
-          <!-- Manteau (himation) qui flotte derrière le dos -->
-          <g class="walk-cloak">
-            <path d="M 132 84 C 108 100 90 138 84 186 C 80 220 76 250 82 278 C 90 286 102 286 110 276 C 112 250 116 224 122 200 C 126 164 132 128 144 96 Z"/>
+          <path fill-rule="evenodd" d="M650 392 660 386 671 383 685 371 696 367 706 360 711 355 714 340 721 335 719 332 699 331 700 326 709 313 715 294 717 239 721 222 724 217 723 213 712 213 701 218 692 226 685 241 675 242 673 258 665 286 650 312 639 323 621 334 599 336 601 332 612 327 617 323 617 321 619 321 627 311 634 297 640 272 639 214 642 192 647 173 656 148 666 129 680 110 695 95 728 74 769 58 811 50 843 50 877 55 915 67 953 89 973 108 970 115 929 161 925 160 911 148 900 142 897 149 892 152 868 150 855 153 845 159 836 168 837 171 848 175 865 186 882 204 894 224 900 244 907 305 919 342 898 332 897 342 879 344 879 358 878 361 872 364 873 372 865 379 864 394 860 401 858 413 854 412 846 405 833 400 827 400 824 408 836 412 880 436 895 450 897 450 914 474 920 492 922 509 923 573 929 595 929 604 926 608 926 613 936 659 950 705 951 690 945 530 945 434 948 367 953 329 956 325 963 335 978 369 994 422 1007 477 1025 571 1042 685 1056 807 1066 931 1071 1038 1072 1148 1068 1252 1058 1345 1089 1381 1089 1383 1086 1383 1053 1378 1042 1426 1037 1413 1029 1375 1001 1371 1001 1312 1017 1312 1001 1240 1001 1120 800 1120 785 1082 749 1039 738 1070 566 1070 574 1033 569 1026 563 1023 535 1000 527 1010 520 1011 479 993 455 980 446 971 441 962 442 952 448 937 447 933 346 857 343 853 321 838 318 834 300 822 297 818 279 806 276 802 258 790 255 786 241 777 238 773 211 754 203 746 185 734 182 730 176 727 173 723 163 717 160 713 150 707 147 703 137 697 134 693 88 658 88 617 91 618 450 892 453 767 468 720 490 685 499 663 508 604 517 571 524 558 537 545 551 535 563 520 567 501 566 446 568 439 578 427 588 420 624 403 643 398ZM653 697 641 669 621 638 617 639 606 650 606 652 594 663 594 665 580 680 576 713 570 738 559 767 546 794 542 817 524 861 520 876 517 896 517 910 520 923 548 940 560 951 562 978 584 996 587 995 608 940 613 932 627 898 649 841 658 811 663 783 663 752ZM772 1159 772 1182 766 1178 766 1135 772 1139Z"/>
+          <g class="walk-leg walk-leg--a">
+            <path fill-rule="evenodd" d="M728 1096 728 1105 766 1134 766 1177 711 1136 697 1162 674 1189 667 1210 657 1229 627 1269 618 1324 616 1364 610 1391 591 1450 558 1538 541 1590 541 1602 543 1608 540 1613 540 1618 547 1631 547 1643 532 1676 530 1687 531 1701 539 1723 539 1739 536 1744 523 1747 485 1750 448 1749 436 1741 433 1728 435 1717 443 1698 457 1683 463 1662 468 1633 480 1600 480 1418 491 1346 503 1304 518 1275 544 1237 554 1217 561 1190 564 1082 574 1033 573 1030 561 1020 766 1020 766 1059 748 1039 744 1056Z"/>
           </g>
-          <!-- Bras arrière, qui balance -->
-          <g class="walk-arm walk-arm--back">
-            <path d="M 132 104 L 118 138 L 114 160" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="113" cy="165" r="9"/>
-          </g>
-          <!-- Tunique, cou, tête de profil avec barbe et chignon -->
-          <g class="walk-torso">
-            <path d="M 124 86 C 116 112 114 150 120 186 C 116 212 110 232 106 252 C 122 263 150 267 176 257 C 172 236 168 218 166 200 C 170 164 170 124 160 92 C 152 80 134 78 124 86 Z"/>
-            <path d="M 149 72 L 151 98 L 170 96 L 166 70 Z"/>
-            <path d="M 142 30 C 150 16 172 14 183 28 C 187 34 187 42 184 48 L 192 58 C 195 62 192 65 187 65 L 184 67 C 187 73 185 79 180 83 C 178 89 170 94 160 94 C 148 94 137 86 134 72 C 127 60 130 42 142 30 Z"/>
-            <circle cx="136" cy="44" r="12"/>
-          </g>
-          <!-- Bras avant avec le bâton de voyage -->
-          <g class="walk-arm walk-arm--front">
-            <path d="M 183 62 L 201 392" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-            <circle cx="183" cy="63" r="8"/>
-            <path d="M 154 102 L 174 136 L 188 156" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="189" cy="158" r="9.5"/>
+          <g class="walk-leg walk-leg--b">
+            <path fill-rule="evenodd" d="M1064 1671 1074 1676 1093 1690 1103 1701 1109 1712 1111 1727 1107 1737 1101 1743 1084 1749 1053 1749 1024 1742 1010 1734 986 1714 976 1709 927 1699 919 1695 912 1687 911 1666 920 1614 920 1581 917 1565 906 1531 903 1527 895 1501 891 1494 867 1423 854 1374 854 1329 860 1298 861 1280 856 1262 845 1238 809 1211 806 1207 772 1183 772 1140 781 1145 819 1175 816 1161 788 1088 776 1070 1001 1070 1001 1235 994 1199 989 1158 968 1156 954 1152 951 1164 951 1190 958 1228 961 1229 963 1233 967 1288 989 1305 994 1312 1001 1312 1001 1371 998 1371 995 1368 983 1338 980 1335 986 1378 988 1438 990 1450 991 1574 996 1598 1003 1612 1026 1646 1036 1656Z"/>
           </g>
         </g>
       </svg>

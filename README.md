@@ -18,7 +18,7 @@ Présentation web interactive réalisée pour un projet de français : **un seul
 | 5 | Partie 3 sur 5 — Fuir son destin (cratère en relief 3D) | sombre |
 | 6 | Partie 4 sur 5 — Le Sphinx de Thèbes (énigme en 4 étapes, Sphinx en relief 3D) | clair |
 | 7 | Partie 5 sur 5 — La vérité éclate (Œdipe et Antigone en relief 3D) | sombre |
-| 8 | Conclusion (silhouette d'un homme grec qui traverse l'écran en boucle derrière le texte) | clair |
+| 8 | Conclusion (silhouette d'un guerrier grec — casque à crête, bouclier et lance — qui traverse l'écran en boucle derrière le texte) | clair |
 | 9 | Merci pour votre attention (rideau qui se ferme lentement en 8 s) | sombre |
 
 Sur les diapositives 1 à 7, l'image et son cadre doré forment un tableau en **relief 3D** qui s'incline et flotte automatiquement (sans la souris).
